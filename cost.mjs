@@ -4,20 +4,14 @@
 //         node cost.mjs 12         → the 12 most recent
 //         node cost.mjs <text>     → sessions whose first message contains <text>
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { homedir } from 'node:os';
 
-// Prices per 1M tokens from aa-data.md, table 3: [input, output, cache read, cache write]
-const prices = {};
-const data = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'aa-data.md'), 'utf8');
-for (const line of data.split('## Table 3')[1].split('\n')) {
-  const c = line.split('|').map((s) => s.trim());
-  if (c.length > 7 && /^\d/.test(c[3])) prices[c[1].split(' ')[0].toLowerCase()] ??= [c[3], c[4], c[5], c[6]].map(Number);
-}
+// API prices per 1M tokens (as of 2026-12-24): [input, output, cache read]. Keep in step with aa-data.md, table 3.
+const prices = { fable: [8, 40, 0.2], opus: [4, 20, 0.2], sonnet: [2, 10, 0.1], haiku: [0.1, 0.5, 0.01] };
 const family = (model) => Object.keys(prices).find((f) => (model ?? '').includes(f)) ?? 'unknown';
 
-// Each reply appears several times in a transcript (one entry per content block) – the last state per message.id counts.
+// Each reply appears several times in a transcript (one entry per content block) - the last state per message.id counts.
 function usage(file) {
   const replies = new Map();
   let start = null, end = null, first = '';
@@ -35,11 +29,14 @@ function usage(file) {
   const perModel = {};
   for (const [model, u] of replies.values()) {
     const m = (perModel[family(model)] ??= { calls: 0, dollars: 0, output: 0, read: 0 });
-    const p = prices[family(model)] ?? [0, 0, 0, 0];
+    const p = prices[family(model)] ?? [0, 0, 0];
+    // Cache writes: 5 minutes = 1.25x input (subagents), 1 hour = 2x (main chat)
+    const cc = u.cache_creation ?? {};
+    const write = (cc.ephemeral_5m_input_tokens ?? 0) * p[0] * 1.25 + (cc.ephemeral_1h_input_tokens ?? 0) * p[0] * 2;
     m.calls++;
     m.output += u.output_tokens ?? 0;
     m.read += u.cache_read_input_tokens ?? 0;
-    m.dollars += ((u.input_tokens ?? 0) * p[0] + (u.output_tokens ?? 0) * p[1] + (u.cache_read_input_tokens ?? 0) * p[2] + (u.cache_creation_input_tokens ?? 0) * p[3]) / 1e6;
+    m.dollars += ((u.input_tokens ?? 0) * p[0] + (u.output_tokens ?? 0) * p[1] + (u.cache_read_input_tokens ?? 0) * p[2] + write) / 1e6;
   }
   return { perModel, start, end, first };
 }
