@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#8b93a7"/></marker></defs>
+<rect width="1200" height="400" rx="22" fill="#12151d"/>
+<g fill="none" stroke="#8b93a7" stroke-width="2.5" marker-end="url(#a)">
+<path d="M220 200H272"/><path d="M500 175C560 175 540 105 620 105"/><path d="M500 225C560 225 540 295 620 295"/><path d="M900 105C960 105 940 175 978 175"/><path d="M900 295C960 295 940 225 978 225"/></g>
+<rect x="40" y="145" width="180" height="110" rx="16" fill="#1d2230" stroke="#4a5268" stroke-width="2"/><text x="130.0" y="194.0" font-size="25" font-weight="600" fill="#f4f1ea">Your task</text><text x="130.0" y="225.0" font-size="19" fill="#aeb4c2">one message</text>
+<rect x="280" y="145" width="220" height="110" rx="16" fill="#1d2230" stroke="#e8875f" stroke-width="2"/><text x="390.0" y="194.0" font-size="25" font-weight="600" fill="#f4f1ea">Your chat</text><text x="390.0" y="225.0" font-size="19" fill="#aeb4c2">splits it into pieces</text>
+<rect x="628" y="50" width="272" height="110" rx="16" fill="#1d2230" stroke="#e8875f" stroke-width="2"/><text x="764.0" y="99.0" font-size="25" font-weight="600" fill="#f4f1ea">Chat does it</text><text x="764.0" y="130.0" font-size="19" fill="#aeb4c2">under about 15 steps</text>
+<rect x="628" y="240" width="272" height="110" rx="16" fill="#1d2230" stroke="#6fc7a6" stroke-width="2"/><text x="764.0" y="289.0" font-size="25" font-weight="600" fill="#f4f1ea">Helper does it</text><text x="764.0" y="320.0" font-size="19" fill="#aeb4c2">Sonnet 5.6 or Opus 5.6</text>
+<rect x="986" y="145" width="174" height="110" rx="16" fill="#1d2230" stroke="#e8875f" stroke-width="2"/><text x="1073.0" y="194.0" font-size="25" font-weight="600" fill="#f4f1ea">Checked</text><text x="1073.0" y="225.0" font-size="19" fill="#aeb4c2">then reported</text>
+</svg>
